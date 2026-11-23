@@ -1,0 +1,63 @@
+[tool.poetry]
+name = "urfu-nlp-sentiment"
+version = "1.0.0"
+description = "Voice-to-text sentiment classification homework package (offline experiment)"
+authors = ["Daniil Shchetnikov"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.14"
+"certifi==2026.10.23"
+"cffi==2.1.1"
+"charset-normalizer==3.5.2"
+"cloudpickle==3.1.2"
+"dawg2-python==0.9.0"
+"flatbuffers==25.12.19"
+"idna==3.20"
+"joblib==1.6.0"
+"narwhals==2.28.0"
+"numpy==2.5.5"
+"onnxruntime==1.32.0"
+"packaging==26.3"
+"pandas==3.1.1"
+"pathvalidate==3.3.1"
+"piper-tts==1.8.0"
+"protobuf==7.36.2"
+"pycparser==3.12"
+"pymorphy3==2.0.6"
+"pymorphy3-dicts-ru==2.4.417150.4580142"
+"python-dateutil==4.0.0"
+"requests==2.34.2"
+"scikit-learn==1.9.1"
+"scipy==1.18.1"
+"setuptools==84.2.1"
+"soundfile==0.14.0"
+"srt==3.5.3"
+"threadpoolctl==3.8.0"
+"tqdm==4.70.1"
+"typing-extensions==4.16.0"
+"tzdata==2026.6"
+"urllib3==2.8.0"
+"vosk==0.3.44"
+"websockets==17.4"
+
+[tool.poetry.group.dev.dependencies]
+ruff = ">=0.7"
+pre-commit = ">=3.8"
+
+[build-system]
+requires = ["poetry-core>=1.8"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [".venv", "inputs", "data", "tests/.fixture-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["audio", "config", "pipeline", "training_resources"]

@@ -130,7 +130,7 @@ class PackageContract(unittest.TestCase):
             self.assertNotIn("..", Path(name).parts)
             entries[name] = digest
             self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(), digest)
-        files = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and not any(part.startswith(".fixture-") for part in p.relative_to(ROOT).parts)}
+        files = {str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and not any(part.startswith(".fixture-") or part in {".git", "__pycache__"} for part in p.relative_to(ROOT).parts)}
         self.assertEqual(files, set(entries)|{"PUBLISH-MANIFEST.txt"})
 
 
@@ -198,7 +198,7 @@ class AdditionalContract(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix=".fixture-", dir=ROOT/"tests") as folder:
             folder = Path(folder)
             candidate = folder/"candidate"
-            shutil.copytree(ROOT, candidate, ignore=shutil.ignore_patterns(".fixture-*", "__pycache__"))
+            shutil.copytree(ROOT, candidate, ignore=shutil.ignore_patterns(".fixture-*", "__pycache__", ".git"))
             reference = folder/"reference.jsonl"
             reference.write_text(json.dumps({"text": chr(0x451)})+"\n")
             result = checker.check(candidate, [reference])
@@ -229,7 +229,7 @@ class AdditionalContract(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix=".fixture-", dir=ROOT/"tests") as folder:
             folder = Path(folder)
             candidate = folder/"different place"
-            shutil.copytree(ROOT, candidate, ignore=shutil.ignore_patterns(".fixture-*", "__pycache__"))
+            shutil.copytree(ROOT, candidate, ignore=shutil.ignore_patterns(".fixture-*", "__pycache__", ".git"))
             cwd = folder/"unrelated working directory"
             cwd.mkdir()
             env = dict(os.environ, NLP_PACK_RELOCATED="1", NLP_PACK_ROOT=str(candidate), PYTHONDONTWRITEBYTECODE="1")

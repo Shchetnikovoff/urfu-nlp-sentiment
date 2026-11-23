@@ -8,7 +8,7 @@ import re
 
 NORMALIZATION = {"pipeline.py":{"function":"normalize","source_sha256":"7ff1c8a5f4c6a4143a18ed7b9e8ab35e80423383faf43d983f448f7d423427ab","ast_sha256":"6743e03c4d9e0422f1dc70314a5472f808bda2cef67c33262a944920a1f659ed"},"prepare.py":{"function":"norm","source_sha256":"a9c1d15be8cb0c48fd1fc9e7ed0c6918773f0dbc444ed477be7f44fd8144e285","ast_sha256":"312ebc39063db270bf8a221691abec8797f60f3b81a466939663c2bad85427df"}}
 
-ALLOWED_ROOT = {"README.md", "THIRD-PARTY.md", "requirements.txt", "metrics-summary.json", "config.py", "prepare.py", "audio.py", "pipeline.py", "run.py", "classify.py", "calibrate.py", "training_resources.py", "measure.py", "summarize.py", "make_report.py"}
+ALLOWED_ROOT = {"README.md", "THIRD-PARTY.md", "requirements.txt", "metrics-summary.json", "config.py", "prepare.py", "audio.py", "pipeline.py", "run.py", "classify.py", "calibrate.py", "training_resources.py", "measure.py", "summarize.py", "make_report.py", "model_card.md", "Model_BPMN.md", "Model_retrain_BPMN.md", "DEVELOPMENT.md", "pyproject.toml", ".pre-commit-config.yaml", ".gitignore"}
 ALLOWED_TOOLS = {"pii_filter.py", "fetch_inputs.py", "check_package.py", "audit_audio.py", "control.py", "recount_predictions.py", "test_contract.py", "test_resume.py", "report_speech_quality.py"}
 
 def digest(path):
@@ -17,6 +17,8 @@ def digest(path):
 def inventory(root):
     files = {}
     for path in root.rglob("*"):
+        if {".git", "__pycache__"} & set(path.relative_to(root).parts):
+            continue
         if path.is_symlink():
             raise ValueError("Symlink forbidden: "+path.relative_to(root).as_posix())
         if path.is_file():
